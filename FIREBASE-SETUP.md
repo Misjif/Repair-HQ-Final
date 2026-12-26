@@ -4,26 +4,26 @@ Do this ONCE on either phone/computer. Then both phones just enter the same two 
 
 ## 1. Create the free database
 1. Go to **console.firebase.google.com** and sign in with a Google account.
-2. **Create a project** → name it anything (e.g. `blackmoor`) → you can turn OFF Google Analytics → Create.
+2. **Create a project** → name it anything → you can turn OFF Google Analytics → Create.
 3. Left sidebar: **Build → Realtime Database** → **Create Database**.
 4. Pick any location.
 5. When it asks about security rules, choose **Start in locked mode**. (Locked is correct — you set
    real rules in the next step. "Test mode" just writes a rule that expires in 30 days, which would
    kill your sync mid-move.)
 6. At the top of the Data tab you'll see your URL, like
-   `https://blackmoor-default-rtdb.firebaseio.com` — **copy it.** That's the "Firebase database URL".
+   `https://your-project-default-rtdb.firebaseio.com` — **copy it.** That's the "Firebase database URL".
 
 Note: locked mode denies everything, so the app can't sync until you finish step 2. That's expected.
 
 ## 2. Set the rules
 1. Realtime Database → **Rules** tab.
-2. Decide your room code now (e.g. `blackmoor-move-7fq2`) — you'll use the same one in the app.
+2. Decide your room code now (e.g. `YOUR-OWN-ROOM-CODE`) — you'll use the same one in the app.
 3. Replace the rules with this, putting YOUR room code in place of the example, then **Publish**:
 
 ```json
 {
   "rules": {
-    "blackmoor-move-7fq2": {
+    "YOUR-OWN-ROOM-CODE": {
       ".read": true,
       ".write": true
     }
@@ -52,7 +52,7 @@ Prefer not to maintain that? This version accepts any room code of 12+ character
 ## 3. Turn sync on — on BOTH phones
 1. Open the app → tap the **☁️ Sync is off** bar near the top → **Set up**.
 2. Paste the **Firebase database URL**.
-3. Tap **🎲 Make a code** on the first phone (or type your own, e.g. `blackmoor-move-7fq2`).
+3. Tap **🎲 Make a code** on the first phone (or type your own, e.g. `YOUR-OWN-ROOM-CODE`).
 4. Tap **Turn on sync**.
 5. On the second phone, enter the **same URL and the same room code**, then Turn on sync.
 

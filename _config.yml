@@ -1,0 +1,2 @@
+# This copy is retired and isn't a live page. Nothing here is served.
+exclude: [index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png, download, README.md, FIREBASE-SETUP.md]
